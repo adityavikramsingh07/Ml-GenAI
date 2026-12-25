@@ -1,158 +1,69 @@
-# 🤖 The Ultimate AI Mastery Roadmap
+# Machine Learning and Generative AI, Step by Step
 
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/yourusername/repo)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+My study repository: 16 notebooks and 39 short scripts, from loading data to building LangChain chains. Each file shows one idea, so you can open only what you need.
 
-Welcome to the comprehensive repository for **Machine Learning, Deep Learning, and Generative AI**. This project is structured to take you from mathematical foundations to cutting-edge Large Language Models (LLMs) and Image Generation techniques.
+![Tests](https://github.com/adityavikramsingh07/Ml-GenAI/actions/workflows/tests.yml/badge.svg)
 
----
+## Machine learning notebooks
 
-## 📚 Table of Contents
+Open them on GitHub to see the code with its results.
 
-- [01. Foundations & Prerequisites](#01-foundations--prerequisites)
-- [02. Classic Machine Learning](#02-classic-machine-learning)
-- [03. Deep Learning & Neural Networks](#03-deep-learning--neural-networks)
-- [04. Natural Language Processing (NLP)](#04-natural-language-processing-nlp)
-- [05. Computer Vision (CV)](#05-computer-vision-cv)
-- [06. Generative AI & LLMs](#06-generative-ai--llms)
-- [07. MLOps & Deployment](#07-mlops--deployment)
-- [08. Projects & Resources](#08-projects--resources)
+| Step | Folder | Topics |
+|---|---|---|
+| 1 | [`1_get_data`](machine_learning/1_get_data) | APIs, JSON, SQL, web scraping |
+| 2 | [`2_explore`](machine_learning/2_explore) | Descriptive statistics, one and two variables, automatic reports |
+| 3 | [`3_prepare`](machine_learning/3_prepare) | Standardization, normalization, encoding, power transforms, binning |
+| 4 | [`4_model`](machine_learning/4_model) | scikit-learn pipelines and custom transformers |
 
----
+## LangChain scripts
 
-## 01. Foundations & Prerequisites
-*Before diving into models, you must understand the language of data.*
+| Step | Folder | Topics | Key needed |
+|---|---|---|---|
+| 1 | [`1_models`](langchain_basics/1_models) | OpenAI, Anthropic, Google and Hugging Face models | Yes |
+| 2 | [`2_prompts`](langchain_basics/2_prompts) | Templates, chat history, a small chatbot and a web page | Some |
+| 3 | [`3_parsers`](langchain_basics/3_parsers) | Text, JSON, Pydantic and structured output | Yes |
+| 4 | [`4_chains`](langchain_basics/4_chains) | Simple, sequential, parallel and conditional chains | Yes |
+| 5 | [`5_runnables`](langchain_basics/5_runnables) | The parts chains are made of | Yes |
+| 6 | [`6_loaders`](langchain_basics/6_loaders) | Text, PDF, CSV, folders and web pages | Some |
+| 7 | [`7_splitters`](langchain_basics/7_splitters) | Splitting by length, structure, Markdown and meaning | Some |
+| 8 | [`8_embeddings`](langchain_basics/8_embeddings) | Embeddings and similarity search | Some |
+| 9 | [`9_retrieval`](langchain_basics/9_retrieval) | Chroma and five kinds of retrievers | Yes |
 
-### 📐 Mathematics
-- [ ] **Linear Algebra:** Vectors, Matrices, Eigenvalues/Eigenvectors, SVD.
-- [ ] **Calculus:** Derivatives, Gradients, Chain Rule, Partial Derivatives.
-- [ ] **Probability & Statistics:** Distributions, Bayes' Theorem, Hypothesis Testing, Variance/Std Dev.
+## Notes
 
-### 🐍 Programming (Python)
-- [ ] **Core Python:** Lists, Dictionaries, Functions, OOP.
-- [ ] **Data Manipulation:** `Pandas` (DataFrames), `NumPy` (Array operations).
-- [ ] **Visualization:** `Matplotlib`, `Seaborn`.
+Short summaries of [perceptrons](notes/perceptron.md), [overfitting](notes/overfitting_and_underfitting.md), [differentiation](notes/differentiation.md), [statistics](notes/statistics.md) and [hypothesis testing](notes/hypothesis_testing.md).
 
----
+## Run it
 
-## 02. Classic Machine Learning
-*The bedrock of AI. Understanding patterns in structured data.*
+You need Python 3.11 or newer.
 
-### 🧠 Concepts
-- [ ] Bias-Variance Tradeoff
-- [ ] Overfitting vs. Underfitting
-- [ ] Cross-Validation
-- [ ] Feature Engineering & Selection
+```bash
+git clone https://github.com/adityavikramsingh07/Ml-GenAI.git
+cd Ml-GenAI
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 
-### 📉 Supervised Learning
-- [ ] **Regression:** Linear, Polynomial, Ridge/Lasso.
-- [ ] **Classification:** Logistic Regression, k-Nearest Neighbors (KNN), Support Vector Machines (SVM).
-- [ ] **Tree-Based Models:** Decision Trees, Random Forests.
-- [ ] **Boosting:** AdaBoost, Gradient Boosting, **XGBoost**, LightGBM, CatBoost.
+# try one that needs no key
+python langchain_basics/7_splitters/by_length.py
 
-### 🕵️ Unsupervised Learning
-- [ ] **Clustering:** K-Means, Hierarchical, DBSCAN.
-- [ ] **Dimensionality Reduction:** PCA, t-SNE, LDA, UMAP.
-- [ ] **Association:** Apriori, Eclat.
+# for the others, add your key first
+cp .env.example .env
+python langchain_basics/2_prompts/chatbot.py
+```
 
-### 📚 Libraries
-- `scikit-learn`
-- `statsmodels`
+Sample files for the loaders are in `samples/`.
 
----
+## Tests
 
-## 03. Deep Learning & Neural Networks
-*Mimicking the human brain to solve complex non-linear problems.*
+`pytest` checks, without any key, that:
 
-### 🧱 Core Architecture
-- [ ] **Perceptrons & MLP:** Forward propagation, Activation Functions (Sigmoid, ReLU, Tanh).
-- [ ] **Training:** Backpropagation, Loss Functions (MSE, Cross-Entropy).
-- [ ] **Optimization:** Gradient Descent, SGD, Adam, RMSprop.
-- [ ] **Regularization:** Dropout, Batch Normalization, L1/L2.
+- every import still exists in the installed LangChain version
+- the scripts that need no key run
+- every notebook opens
+- **no API key is saved in the repository**
 
-### 🛠 Frameworks
-- [ ] **PyTorch** (Recommended for Research/GenAI)
-- [ ] **TensorFlow / Keras** (Industry standard)
+## Where to go next
 
----
-
-## 04. Natural Language Processing (NLP)
-*Teaching machines to understand and generate human language.*
-
-### 📜 Traditional NLP
-- [ ] Tokenization, Stemming, Lemmatization (NLTK, SpaCy).
-- [ ] Bag of Words (BoW), TF-IDF.
-- [ ] Word Embeddings: Word2Vec, GloVe, FastText.
-
-### 🔁 Sequence Models
-- [ ] RNNs (Recurrent Neural Networks).
-- [ ] LSTMs & GRUs (Handling Vanishing Gradients).
-- [ ] Seq2Seq Models & Encoder-Decoder Architecture.
-
----
-
-## 05. Computer Vision (CV)
-*Teaching machines to "see" and interpret images.*
-
-- [ ] **CNNs (Convolutional Neural Networks):** Convolution, Pooling, Strides.
-- [ ] **Architectures:** LeNet, AlexNet, VGG, ResNet, Inception, MobileNet.
-- [ ] **Tasks:** Object Detection (YOLO, SSD), Semantic Segmentation (U-Net).
-- [ ] **Libraries:** `OpenCV`, `torchvision`.
-
----
-
-## 06. Generative AI & LLMs
-*The cutting edge: Creating new content (Text, Image, Audio).*
-
-### 🤖 Large Language Models (LLMs)
-- [ ] **The Transformer Architecture:** Self-Attention, Multi-Head Attention, Positional Encoding.
-- [ ] **BERT:** Masked Language Modeling (Encoder only).
-- [ ] **GPT:** Autoregressive generation (Decoder only).
-- [ ] **T5/BART:** Encoder-Decoder models.
-- [ ] **Open Source LLMs:** Llama 3, Mistral, Falcon.
-
-### 🎨 Image Generation
-- [ ] **Autoencoders:** VAEs (Variational Autoencoders).
-- [ ] **GANs:** Generative Adversarial Networks (DCGAN, CycleGAN).
-- [ ] **Diffusion Models:** Stable Diffusion, DDPM, DALL-E architecture.
-
-### ⚙️ GenAI Engineering
-- [ ] **Prompt Engineering:** Chain of Thought (CoT), Zero-shot/Few-shot.
-- [ ] **RAG (Retrieval-Augmented Generation):** Vector Databases (Pinecone, ChromaDB, FAISS).
-- [ ] **Fine-Tuning:** PEFT, LoRA, QLoRA.
-- [ ] **Orchestration:** **LangChain**, **LlamaIndex**.
-
----
-
-## 07. MLOps & Deployment
-*Taking models from notebooks to production.*
-
-- [ ] **Model Serving:** FastAPI, Flask, TorchServe, Triton Inference Server.
-- [ ] **Containerization:** Docker, Kubernetes.
-- [ ] **Experiment Tracking:** MLflow, Weights & Biases (WandB).
-- [ ] **Cloud:** AWS SageMaker, Google Vertex AI, Azure ML.
-
----
-
-## 08. Projects & Resources
-
-### 🏆 Project Ideas
-1.  **Classic ML:** House Price Predictor (Regression).
-2.  **Deep Learning:** Sign Language Detector (CNN).
-3.  **NLP:** Sentiment Analysis on Tweets (LSTM/BERT).
-4.  **GenAI:** PDF Chatbot using RAG (LlamaIndex + OpenAI).
-5.  **GenAI:** Fine-tune a Llama-3 model on a custom dataset.
-
-### 📖 Recommended Reading
-*   *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* - Aurélien Géron
-*   *Deep Learning* - Ian Goodfellow
-*   *Attention is All You Need* (The Transformer Paper)
-
----
-
-## 🤝 Contributing
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/yourusername/repo/issues).
-
-## 📝 License
-Distributed under the MIT License. See `LICENSE` for more information.
+- [Agentic-AI-LangGraph-](https://github.com/adityavikramsingh07/Agentic-AI-LangGraph-): graphs, memory and tools
+- [gpu-system](https://github.com/adityavikramsingh07/gpu-system): a multi-agent system with a live demo
